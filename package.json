@@ -1,0 +1,9 @@
+{
+  "name": "bir-simyacinin-okulu",
+  "private": true,
+  "type": "module",
+  "description": "Bir Simyacının Okulu web sitesi ve yönetim paneli",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.13"
+  }
+}

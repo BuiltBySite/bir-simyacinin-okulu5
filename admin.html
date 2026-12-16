@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Yönetim Paneli · Bir Simyacının Okulu</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0a0706;--bg2:#120c0b;--bg3:#1a1110;--wine:#3d0f13;--gold:#d2b06a;--gold2:#f3dfae;--goldD:#a57c3a;--ink:#f1e9dc;--mute:#a99a86;--line:rgba(210,176,106,.22);--ok:#7fc79a;--err:#ef8f86;--ease:cubic-bezier(.65,0,.15,1)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.serif{font-family:"Cormorant Garamond",serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap;transition:background .25s,border-color .25s,opacity .25s;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--gold);background:rgba(210,176,106,.08)}
+.btn.p{background:linear-gradient(135deg,#f3dfae,#d2b06a 45%,#a57c3a);color:#170e07;border:0;box-shadow:0 8px 30px -10px rgba(210,176,106,.6)}
+.btn.p:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.s{height:34px;padding:0 13px;font-size:13px}
+.btn.d{border-color:rgba(239,143,134,.4);color:#f6c1bb}.btn.d:hover{background:rgba(239,143,134,.08);border-color:var(--err)}
+label.f{display:block;font-size:12.5px;color:var(--mute);margin:0 0 6px;letter-spacing:.02em}
+.in{width:100%;background:#0d0908;border:1px solid var(--line);border-radius:10px;padding:11px 13px;outline:none;transition:border-color .2s}
+.in:focus{border-color:var(--gold)}
+textarea.in{min-height:84px;resize:vertical;line-height:1.5}
+.msg{font-size:13px;min-height:20px}.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+
+/* giriş */
+#giris{min-height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,rgba(110,22,28,.45),transparent 60%),var(--bg)}
+.kart{width:min(420px,100%);background:linear-gradient(180deg,#1b1110,#0c0807);border:1px solid var(--line);border-radius:18px;padding:40px 34px 30px;text-align:center;box-shadow:0 30px 80px -30px #000}
+.kart img{width:64px;height:64px;margin-bottom:14px}
+.kart h1{font:400 34px/1.1 "Cormorant Garamond",serif;margin-bottom:6px}.kart h1 i{color:var(--gold2)}
+.kart p.alt{color:var(--mute);font-size:14px;margin-bottom:26px}
+.kart form{text-align:left;display:grid;gap:12px}
+.kart .btn.p{width:100%;height:48px;font-size:15px}
+.gz{position:relative}.gz .in{padding-right:48px}
+.gz button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mute);cursor:pointer;padding:8px;font-size:12.5px}
+.kart .geri{display:inline-block;margin-top:18px;color:var(--mute);font-size:13px;text-decoration:none}.kart .geri:hover{color:var(--gold)}
+
+/* panel */
+#panel{height:100%;display:grid;grid-template-rows:auto 1fr}
+.ust{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#0d0908;flex-wrap:wrap}
+.ust .lg{display:flex;align-items:center;gap:10px;margin-right:6px}
+.ust .lg img{width:32px;height:32px}.ust .lg b{font:500 20px "Cormorant Garamond",serif;white-space:nowrap}
+.ust select.in{width:auto;min-width:200px;padding:8px 12px;height:40px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;padding:6px 13px;border-radius:99px;cursor:pointer;font-size:13px;color:var(--mute)}
+.seg button[aria-pressed="true"]{background:rgba(210,176,106,.16);color:var(--gold2)}
+.ust .bos{flex:1}
+.sayac{font-size:13px;color:var(--mute);white-space:nowrap}.sayac b{color:var(--gold2)}
+.govde{display:grid;grid-template-columns:340px 1fr;min-height:0}
+.yan{border-right:1px solid var(--line);background:var(--bg2);overflow:auto;display:flex;flex-direction:column;min-height:0}
+.sek{display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg2);z-index:2}
+.sek button{flex:1;background:none;border:0;padding:13px 4px;font-size:13px;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent}
+.sek button[aria-selected="true"]{color:var(--gold2);border-bottom-color:var(--gold)}
+.bol{padding:20px 18px 40px;display:grid;gap:16px;align-content:start}
+.bol h2{font:400 24px/1.15 "Cormorant Garamond",serif}
+.bol p.ip{font-size:13.5px;color:var(--mute)}
+.ipucu{border:1px dashed var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--mute);display:grid;gap:8px}
+.ipucu b{color:var(--ink);font-weight:500}
+.sahne{position:relative;background:#050303;overflow:auto;display:flex;justify-content:center;min-height:0}
+.sahne iframe{border:0;width:100%;height:100%;background:#0a0706;transition:width .4s var(--ease)}
+.sahne.mobil{padding:18px 0}
+.sahne.mobil iframe{width:390px;height:min(844px,100%);border-radius:28px;box-shadow:0 0 0 10px #1a1312,0 30px 80px -20px #000}
+.yukl{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,3,3,.7);font-size:14px;color:var(--mute);z-index:3}
+.yukl i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold);animation:dn 1s linear infinite;display:block;margin:0 auto 12px}
+@keyframes dn{to{transform:rotate(360deg)}}
+.oz{display:grid;gap:12px}
+.oz .tip{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+.onz{border-radius:10px;border:1px solid var(--line);background:#0d0908 center/contain no-repeat;aspect-ratio:16/10;width:100%}
+.onz.v{aspect-ratio:auto}
+.ed{min-height:90px;max-height:320px;overflow:auto;background:#0d0908;border:1px solid var(--line);border-radius:10px;padding:12px 13px;outline:none;line-height:1.55}
+.ed:focus{border-color:var(--gold)}
+.arac{display:flex;gap:6px;flex-wrap:wrap}
+.arac button{min-width:36px;height:34px;border-radius:8px;border:1px solid var(--line);background:none;cursor:pointer;font-size:13.5px}
+.arac button:hover{border-color:var(--gold)}
+.satir{display:flex;gap:8px;flex-wrap:wrap}
+.liste{display:grid;gap:12px}
+.lb{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lb>summary{list-style:none;cursor:pointer;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:500;font-size:14px}
+.lb>summary::-webkit-details-marker{display:none}
+.lb>summary small{color:var(--mute);font-weight:400}
+.lb[open]>summary{border-bottom:1px solid var(--line);background:rgba(210,176,106,.05)}
+.lg2{padding:12px;display:grid;gap:12px}
+.oge{border:1px solid rgba(210,176,106,.14);border-radius:10px;padding:12px;display:grid;gap:10px;background:#0d0908}
+.oge .bas{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}
+.oge .bas span{flex:1}
+.oge .bas button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--mute)}
+.oge .bas button:hover{color:var(--ink);border-color:var(--gold)}
+.oge .bas button.sil:hover{border-color:var(--err);color:var(--err)}
+.oge img,.oge audio{max-width:100%}
+.oge img{max-height:110px;border-radius:6px;display:block}
+.tst{pointer-events:none;position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:#1c1312;border:1px solid var(--line);border-radius:12px;padding:13px 18px;font-size:14px;z-index:50;transition:.35s var(--ease);max-width:min(92vw,520px);box-shadow:0 20px 50px -15px #000}
+.tst.on{opacity:1;transform:translate(-50%,0)}.tst.ok{border-color:rgba(127,199,154,.5)}.tst.err{border-color:rgba(239,143,134,.5)}
+.mod{position:fixed;inset:0;background:rgba(4,2,2,.72);display:grid;place-items:center;z-index:40;padding:20px}
+.mod .kart{text-align:left}
+.mod h2{font:400 28px "Cormorant Garamond",serif;margin-bottom:16px}
+.ac-yan{display:none}
+@media(max-width:900px){
+ .govde{grid-template-columns:1fr}
+ .yan{position:fixed;left:0;right:0;bottom:0;max-height:68vh;z-index:20;border-right:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(calc(100% - 52px));transition:transform .4s var(--ease);box-shadow:0 -20px 60px -20px #000}
+ .yan.acik{transform:none}
+ .ac-yan{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;flex:none;background:var(--bg2);border:0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--gold2);font-size:14px;width:100%}
+ .ac-yan::before{content:"";width:38px;height:4px;border-radius:4px;background:var(--line);position:absolute;top:7px;left:50%;transform:translateX(-50%)}
+ .sek{top:0}
+ .sahne{padding-bottom:52px}
+ .tst{bottom:auto;top:110px}
+ .ust{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;padding:8px 10px}.ust .lg b{display:none}.ust .lg{margin:0}
+ .ust select.in{grid-column:2/4;min-width:0;width:100%}.ust .bos{display:none}
+ .sayac{grid-column:1/3;grid-row:2;align-self:center;font-size:12.5px}#kb{grid-column:3;grid-row:2;height:38px;padding:0 15px;font-size:13px}
+ .gz-gorunum{display:none!important}
+ .sahne.mobil iframe{width:100%;height:100%;border-radius:0;box-shadow:none}.sahne.mobil{padding:0}
+}
+</style>
+</head>
+<body>
+
+<!-- GİRİŞ -->
+<main id="giris">
+  <div class="kart">
+    <img src="logo.webp" alt="">
+    <h1>Yönetim <i>Paneli</i></h1>
+    <p class="alt">Bir Simyacının Okulu</p>
+    <form id="gf" autocomplete="on">
+      <div>
+        <label class="f" for="gs">Şifre</label>
+        <div class="gz"><input class="in" id="gs" type="password" autocomplete="current-password" required autofocus><button type="button" data-goster="gs">Göster</button></div>
+      </div>
+      <p class="msg err" id="gm" role="alert"></p>
+      <button class="btn p" type="submit" id="gb">Giriş yap</button>
+    </form>
+    <a class="geri" href="index.html">← Siteye dön</a>
+  </div>
+</main>
+
+<!-- PANEL -->
+<div id="panel" hidden>
+  <header class="ust">
+    <div class="lg"><img src="logo.webp" alt=""><b>Yönetim Paneli</b></div>
+    <select class="in" id="sy" aria-label="Düzenlenecek sayfa"></select>
+    <div class="seg gz-gorunum" role="group" aria-label="Önizleme">
+      <button aria-pressed="true" data-gor="masa">Masaüstü</button><button aria-pressed="false" data-gor="mobil">Mobil</button>
+    </div>
+    <span class="bos"></span>
+    <span class="sayac" id="sc">Değişiklik yok</span>
+    <button class="btn p" id="kb" disabled>Değişiklikleri Kaydet</button>
+  </header>
+  <div class="govde">
+    <aside class="yan" id="yan">
+      <button class="ac-yan" id="acy" type="button">Düzenleme araçları</button>
+      <div class="sek" role="tablist">
+        <button role="tab" aria-selected="true" data-sek="duz">Düzenle</button>
+        <button role="tab" aria-selected="false" data-sek="lis">Listeler</button>
+        <button role="tab" aria-selected="false" data-sek="ayr">Sayfa</button>
+        <button role="tab" aria-selected="false" data-sek="hes">Hesap</button>
+      </div>
+
+      <section class="bol" data-bol="duz">
+        <div id="oz-yok" class="ipucu">
+          <b>Nasıl düzenlerim?</b>
+          <span>Sağdaki sayfada değiştirmek istediğiniz <b>yazıya</b> tıklayın ve doğrudan yazın.</span>
+          <span><b>Görsel</b>, <b>video</b> ya da <b>bağlantı</b> değiştirmek için üzerine tıklayın; seçenekler burada açılır.</span>
+          <span>Kartlar, listeler ve yorumlar gibi tekrar eden içerikler <b>Listeler</b> sekmesindedir.</span>
+          <span>Bitirince üstteki <b>Değişiklikleri Kaydet</b> düğmesine basın. Site herkes için hemen güncellenir.</span>
+        </div>
+        <div id="oz" class="oz" hidden></div>
+      </section>
+
+      <section class="bol" data-bol="lis" hidden>
+        <h2>Listeler</h2>
+        <p class="ip">Bu sayfadaki kartlar, maddeler ve galeriler. Değişiklikler kaydedince sayfada görünür.</p>
+        <div class="liste" id="ls"></div>
+      </section>
+
+      <section class="bol" data-bol="ayr" hidden>
+        <h2>Sayfa ayarları</h2>
+        <p class="ip">Google arama sonuçlarında ve paylaşılan bağlantı önizlemelerinde görünen başlık ve açıklama.</p>
+        <div><label class="f" for="ab">Sayfa başlığı <span id="abs"></span></label><input class="in" id="ab" maxlength="120"></div>
+        <div><label class="f" for="aa">Açıklama <span id="aas"></span></label><textarea class="in" id="aa" maxlength="320"></textarea></div>
+        <p class="ip">Önerilen uzunluk: başlık 50–60, açıklama 140–160 karakter.</p>
+        <hr style="border:0;border-top:1px solid var(--line)">
+        <h2>Kayıt geçmişi</h2>
+        <div class="satir"><button class="btn s" id="ga">Son kaydı geri al</button><button class="btn s d" id="sf">Sayfayı orijinaline döndür</button></div>
+        <p class="ip">“Son kaydı geri al”, bu sayfayı bir önceki kaydedilmiş haline getirir. “Orijinaline döndür”, bu sayfada panelden yapılmış tüm değişiklikleri kaldırır.</p>
+      </section>
+
+      <section class="bol" data-bol="hes" hidden>
+        <h2>Şifreyi değiştir</h2>
+        <form id="sfm" class="oz">
+          <div><label class="f" for="s1">Mevcut şifre</label><div class="gz"><input class="in" id="s1" type="password" autocomplete="current-password" required><button type="button" data-goster="s1">Göster</button></div></div>
+          <div><label class="f" for="s2">Yeni şifre (en az 8 karakter)</label><div class="gz"><input class="in" id="s2" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-goster="s2">Göster</button></div></div>
+          <div><label class="f" for="s3">Yeni şifre (tekrar)</label><input class="in" id="s3" type="password" autocomplete="new-password" minlength="8" required></div>
+          <p class="msg" id="sm" role="status"></p>
+          <button class="btn p" type="submit">Şifreyi değiştir</button>
+        </form>
+        <hr style="border:0;border-top:1px solid var(--line)">
+        <div class="satir"><a class="btn s" href="index.html" target="_blank" rel="noopener">Siteyi yeni sekmede aç</a><button class="btn s" id="cik">Çıkış yap</button></div>
+      </section>
+    </aside>
+    <div class="sahne" id="sh">
+      <iframe id="fr" title="Düzenlenen sayfa"></iframe>
+      <div class="yukl" id="yk"><div><i></i>Sayfa yükleniyor…</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="tst" id="ts" role="status" aria-live="polite"></div>
+<input type="file" id="dos" hidden>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const API='/api/yonetim/';
+const SAYFALAR=[["index.html","Ana sayfa"],["hakkimda.html","Hakkımda"],["kitaplarim.html","Kitaplarım ve İmza Günleri"],["enstrumanlar.html","Enstrüman Eğitimleri"],["yorumlar.html","Müşteri Yorumları"],["rezervasyon.html","Seans Rezervasyonu"],["zihin-kodlama.html","Zihin Kodlama Formu"],["kvkk.html","KVKK Aydınlatma Metni"],["gizlilik-politikasi.html","Gizlilik Politikası"]];
+const kitap=v=>/[\/.]/.test(v)?v:'kitaplar/'+v+'.webp',onek=p=>v=>String(v).includes('/')?v:p+v;
+const LISTELER={
+ 'index.html':{
+  S:{ad:'SİMYA Metodu: aşamalar',kap:'#trk,#prog',sabit:1,alan:['Harf','Aşama adı','Kısa açıklama','Araçlar']},
+  J:{ad:'Zihni nasıl tasarlıyoruz: maddeler',kap:'#jr',tek:1,alan:['Madde']},
+  RO:{ad:'Okulun odaları',kap:'#rooms',sabit:1,alan:['Simge kodu','Oda adı','Açıklama'],gizli:[0]},
+  CL:{ad:'Psiko Dans / Flow Dans sınıfları',kap:'#cls',alan:['Sınıf adı','Açıklama']},
+  E:{ad:'Eğitimler',kap:'#ac',alan:['Numara (I, II…)','Eğitim adı','Açıklama']},
+  SE:{ad:'Seans kartları',kap:'#cs',sabit:1,alan:['Simge kodu','Seans adı','Açıklama','Biçim','Katılım'],gizli:[0]},
+  ND:{ad:'Bilinç haritası noktaları',kap:'#ob',sabit:1,alan:['Başlık','Yatay konum %','Dikey konum %','Açıklama'],gizli:[1,2]},
+  MA:{ad:'Mantralar (dönen yazılar)',kap:'#mq1,#mq2,#mqd',alan:['Mantra','Etiket']},
+  AU:{ad:'Mantralarım: ses kayıtları',kap:'#au',alan:['Üst etiket','Başlık','Düğme yazısı','Ses dosyası'],medya:{3:'audio'}},
+  T:{ad:'VIP Dönüşüm Paketleri',kap:'#tr3',sabit:1,alan:['Paket adı','Alt başlık','Açıklama','Neler var? (her satıra bir madde)']}
+ },
+ 'kitaplarim.html':{
+  BK:{ad:'Kitaplar',kap:'#bkr',alan:['Kapak görseli','Kitap adı','Yazar · Yayınevi','Etiket (isteğe bağlı)'],medya:{0:'image'},yol:{0:kitap}},
+  G:{ad:'İmza günü fotoğrafları',kap:'#gal',alan:['Fotoğraf','Fotoğraf açıklaması'],medya:{0:'image'},yol:{0:onek('imza/')}}
+ },
+ 'yorumlar.html':{
+  Y:{ad:'Müşteri yorumları',kap:'#wall',alan:['Yorum görseli','Konu (filtre adı)','Öne çıkan alıntı (isteğe bağlı)'],medya:{0:'image'},yol:{0:onek('yorumlar/')},ters:1}
+ },
+ 'rezervasyon.html':{
+  SS:{ad:'Seans türleri',kap:'#o1',alan:['Kısa kod (boşluksuz)','Seans adı','Açıklama']}
+ },
+ 'zihin-kodlama.html':{
+  A:{ad:'1. soru: çalışmak istenen alanlar',kap:'#o1',alan:['Seçenek','Açıklama']},
+  B:{ad:'2. soru: seçenekler',kap:'#o2',tek:1,alan:['Seçenek']},
+  C:{ad:'3. soru: seçenekler',kap:'#o3',tek:1,alan:['Seçenek']}
+ }
+};
+
+let token=sessionStorage.getItem('bso-yt')||'';
+let sayfa=sessionStorage.getItem('bso-ys')||'index.html';
+let listeDeg={},ayarDeg={},secili=null,meşgul=false;
+const fr=$('#fr');
+
+/* yardımcılar */
+const tst=(t,c='')=>{const e=$('#ts');e.textContent=t;e.className='tst on '+c;clearTimeout(e._t);e._t=setTimeout(()=>e.className='tst',c==='err'?6000:3500)};
+async function istek(islem,govde,secenek={}){
+  const r=await fetch(API+islem,{method:govde===undefined?'GET':'POST',headers:{...(govde!==undefined&&!(govde instanceof Blob)?{'content-type':'application/json'}:{}),...(token?{authorization:'Bearer '+token}:{}),...(secenek.headers||{})},body:govde===undefined?undefined:(govde instanceof Blob?govde:JSON.stringify(govde))});
+  let j={};try{j=await r.json()}catch(_){j={hata:r.status===404?'Yönetim sunucusu bulunamadı. Panel yalnızca Netlify’da yayınlanan sitede çalışır.':'Sunucuya ulaşılamadı.'}}
+  if(r.status===401&&islem!=='giris'){cikis('Oturum süresi doldu. Lütfen yeniden giriş yapın.');throw new Error(j.hata)}
+  if(!r.ok)throw new Error(j.hata||('Hata '+r.status));
+  return j;
+}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$$('[data-goster]').forEach(b=>b.addEventListener('click',()=>{const i=$('#'+b.dataset.goster);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'Göster':'Gizle'}));
+
+/* giriş */
+$('#gf').addEventListener('submit',async e=>{e.preventDefault();const b=$('#gb');b.disabled=true;$('#gm').textContent='';
+  try{const j=await istek('giris',{sifre:$('#gs').value});token=j.token;sessionStorage.setItem('bso-yt',token);$('#gs').value='';ac(j.varsayilan)}
+  catch(err){$('#gm').textContent=err.message}finally{b.disabled=false}});
+function cikis(m){token='';sessionStorage.removeItem('bso-yt');$('#panel').hidden=true;$('#giris').hidden=false;fr.removeAttribute('src');if(m)$('#gm').textContent=m}
+$('#cik').addEventListener('click',()=>{if(toplamDeg()&&!confirm('Kaydedilmemiş değişiklikler var. Yine de çıkılsın mı?'))return;cikis()});
+function ac(varsayilan){$('#giris').hidden=true;$('#panel').hidden=false;yukle(sayfa);if(varsayilan)setTimeout(()=>tst('Güvenliğiniz için varsayılan şifreyi “Hesap” sekmesinden değiştirmenizi öneririz.'),1200)}
+if(token)istek('durum').then(j=>ac(j.varsayilan)).catch(()=>{});
+
+/* sayfa seçimi ve önizleme */
+$('#sy').innerHTML=SAYFALAR.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
+$('#sy').addEventListener('change',e=>{if(toplamDeg()&&!confirm('Bu sayfada kaydedilmemiş değişiklikler var. Kaydetmeden başka sayfaya geçilsin mi?')){e.target.value=sayfa;return}yukle(e.target.value)});
+$$('[data-gor]').forEach(b=>b.addEventListener('click',()=>{$$('[data-gor]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#sh').classList.toggle('mobil',b.dataset.gor==='mobil')}));
+$$('[data-sek]').forEach(b=>b.addEventListener('click',()=>sekme(b.dataset.sek)));
+function sekme(k){$$('[data-sek]').forEach(x=>x.setAttribute('aria-selected',x.dataset.sek===k));$$('[data-bol]').forEach(x=>x.hidden=x.dataset.bol!==k)}
+$('#acy').addEventListener('click',()=>$('#yan').classList.toggle('acik'));
+
+function yukle(s){
+  sayfa=s;sessionStorage.setItem('bso-ys',s);$('#sy').value=s;listeDeg={};ayarDeg={};secili=null;ozTemizle();
+  $('#yk').hidden=false;fr.src=s+'?duzenle=1&t='+Date.now();sayacGuncelle();
+}
+fr.addEventListener('load',()=>{
+  const w=fr.contentWindow;
+  // Düzenleyici hazır olana dek bekle
+  let n=0;const bek=()=>{if(w.__BSO_DUZENLE&&w.__BSO_DUZENLE.hazir){$('#yk').hidden=true;sayfaYuklendi()}else if(++n<100)setTimeout(bek,100);else{$('#yk').hidden=true;tst('Sayfa düzenleme moduna geçemedi. Sayfayı yenileyin.','err')}};bek();
+});
+function D(){return fr.contentWindow&&fr.contentWindow.__BSO_DUZENLE}
+function sayfaYuklendi(){
+  const d=D(),doc=fr.contentDocument;
+  $('#ab').value=doc.title;const md=doc.querySelector('meta[name="description"]');$('#aa').value=md?md.content:'';
+  sayac2('#ab','#abs',60);sayac2('#aa','#aas',160);
+  listeleriCiz();
+}
+function sayac2(i,o,ideal){const f=()=>{const n=$(i).value.length;$(o).textContent=`(${n}/${ideal})`;$(o).style.color=n>ideal?'var(--err)':''};f();$(i).oninput=()=>{f();ayarDeg[i==='#ab'?'title':'desc']=$(i).value;sayacGuncelle()}}
+
+/* değişiklik sayacı */
+function toplamDeg(){const d=D();return (d?d.sayi():0)+Object.keys(listeDeg).length+Object.keys(ayarDeg).length}
+function sayacGuncelle(){const n=toplamDeg();$('#sc').innerHTML=n?`<b>${n}</b> kaydedilmemiş değişiklik`:'Değişiklik yok';$('#kb').disabled=!n||meşgul}
+addEventListener('beforeunload',e=>{if(toplamDeg()){e.preventDefault();e.returnValue=''}});
+
+/* kaydet */
+$('#kb').addEventListener('click',kaydet);
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();if(!$('#kb').disabled)kaydet()}});
+async function kaydet(){
+  const d=D();if(!d)return;meşgul=true;sayacGuncelle();$('#kb').textContent='Kaydediliyor…';
+  try{
+    const g={sayfa,e:d.degisiklikler(),l:listeDeg};
+    if('title'in ayarDeg)g.title=ayarDeg.title;if('desc'in ayarDeg)g.desc=ayarDeg.desc;
+    await istek('kaydet',g);d.sifirla();listeDeg={};ayarDeg={};
+    tst('Kaydedildi. Siteniz tüm cihazlarda güncellendi.','ok');yukle(sayfa);
+  }catch(err){tst('Kaydedilemedi: '+err.message,'err')}
+  finally{meşgul=false;$('#kb').textContent='Değişiklikleri Kaydet';sayacGuncelle()}
+}
+$('#ga').addEventListener('click',async()=>{if(!confirm('Bu sayfa bir önceki kaydedilmiş haline döndürülsün mü?'))return;try{await istek('geri-al',{sayfa});tst('Son kayıt geri alındı.','ok');yukle(sayfa)}catch(err){tst(err.message,'err')}});
+$('#sf').addEventListener('click',async()=>{if(!confirm('Bu sayfada panelden yapılmış TÜM değişiklikler kaldırılıp sayfa orijinal haline döndürülsün mü? (Gerekirse “Son kaydı geri al” ile geri getirebilirsiniz.)'))return;try{await istek('sifirla',{sayfa});tst('Sayfa orijinal haline döndürüldü.','ok');yukle(sayfa)}catch(err){tst(err.message,'err')}});
+
+/* şifre */
+$('#sfm').addEventListener('submit',async e=>{e.preventDefault();const m=$('#sm');m.className='msg';
+  if($('#s2').value!==$('#s3').value){m.className='msg err';m.textContent='Yeni şifreler birbiriyle aynı değil.';return}
+  try{const j=await istek('sifre',{eski:$('#s1').value,yeni:$('#s2').value});token=j.token;sessionStorage.setItem('bso-yt',token);e.target.reset();m.className='msg ok';m.textContent='Şifreniz değiştirildi. Bir sonraki girişte yeni şifreyi kullanın.'}
+  catch(err){m.className='msg err';m.textContent=err.message}});
+
+/* dosya yükleme */
+function dosyaSec(kabul){return new Promise(res=>{const i=$('#dos');i.value='';i.accept=kabul;i.onchange=()=>res(i.files[0]||null);i.click()})}
+async function kucult(f){
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size<350*1024)return f;
+  try{const bm=await createImageBitmap(f);const m=2200,k=Math.min(1,m/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    const tur=f.type==='image/png'?'image/webp':f.type==='image/webp'?'image/webp':'image/jpeg';
+    const b=await new Promise(r=>c.toBlob(r,tur,.86));return b&&b.size<f.size?b:f}catch(_){return f}
+}
+async function yukleDosya(kabul){
+  const f=await dosyaSec(kabul);if(!f)return null;
+  const b=await kucult(f);
+  if(b.size>5.5*1024*1024){tst('Dosya çok büyük (en fazla 5,5 MB). Daha küçük bir dosya seçin.','err');return null}
+  tst('Yükleniyor…');
+  try{const j=await istek('yukle',b,{headers:{'content-type':b.type||f.type}});tst('Dosya yüklendi. Kaydetmeyi unutmayın.','ok');return j.url}
+  catch(err){tst('Yüklenemedi: '+err.message,'err');return null}
+}
+
+/* seçili öğe paneli (iframe'deki düzenleyici çağırır) */
+function ozTemizle(){$('#oz').hidden=true;$('#oz').innerHTML='';$('#oz-yok').hidden=false}
+window.BSO_ADMIN={
+  degisti:sayacGuncelle,
+  listeAc(ad){sekme('lis');$('#yan').classList.add('acik');const el=$(`#ls details[data-ad="${ad}"]`);if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}},
+  sec(b){secili=b;sekme('duz');if(matchMedia('(max-width:900px)').matches&&b.tur!=='metin')$('#yan').classList.add('acik');ozCiz(b)},
+  birak(){secili=null;ozTemizle()}
+};
+function ozCiz(b){
+  const o=$('#oz');$('#oz-yok').hidden=true;o.hidden=false;const d=D();let h='';
+  if(b.tur==='metin'){
+    h=`<span class="tip">Yazı</span>`;
+    if(b.satirici)h+=`<p class="ip">Yazıyı doğrudan sayfada düzenleyebilirsiniz. Kalın ya da italik için aşağıdaki düğmeleri kullanın.</p><div class="arac"><button data-k="bold"><b>K</b></button><button data-k="italic"><i>İ</i></button><button data-k="removeFormat" title="Biçimi temizle">Tx</button></div>`;
+    else h+=`<p class="ip">Bu yazı sayfada animasyonlu gösterildiği için burada düzenlenir.</p><div class="arac"><button data-k="bold"><b>K</b></button><button data-k="italic"><i>İ</i></button></div><div class="ed" id="edk" contenteditable="true"></div><div class="satir"><button class="btn s p" id="uyg">Uygula</button></div>`;
+  }
+  if(b.href!==undefined)h+=`<div><label class="f" for="hrf">Bağlantı adresi</label><input class="in" id="hrf" value="${esc(b.href)}" placeholder="https://… ya da sayfa.html"></div><p class="ip">WhatsApp için: https://wa.me/905303683949 · Telefon için: tel:+905303683949</p>`;
+  if(b.tur==='gorsel'){
+    h+=`<span class="tip">Görsel</span>`;
+    (b.surumler||[b]).forEach((s,i)=>{h+=`<div class="oz" style="gap:8px">${b.surumler?`<b style="font-weight:500;font-size:13.5px">${esc(s.etiket)}</b>`:''}<div class="onz" style="background-image:url('${esc(s.src)}')"></div><div class="satir"><button class="btn s p" data-deg="${s.id}">Görseli değiştir</button></div></div>`});
+    h+=`<div><label class="f" for="alt">Görsel açıklaması (Google ve erişilebilirlik için)</label><input class="in" id="alt" value="${esc(b.alt)}"></div>`;
+  }
+  if(b.tur==='medya'){
+    h+=`<span class="tip">${b.etiket==='VIDEO'?'Video':'Ses'}</span><p class="ip">Mevcut dosya: ${esc(b.src.split('/').pop())}</p><div class="satir"><button class="btn s p" data-med="src">${b.etiket==='VIDEO'?'Videoyu':'Ses dosyasını'} değiştir</button>${b.etiket==='VIDEO'?'<button class="btn s" data-med="poster">Kapak görselini değiştir</button>':''}</div><p class="ip">En fazla 5,5 MB. Daha büyük dosyalar için bize yazın.</p>`;
+  }
+  h+=`<div class="satir"><button class="btn s" id="vaz">Seçimi bırak</button>${b.degisti?'<button class="btn s d" id="esk">Bu öğedeki değişikliği geri al</button>':''}</div>`;
+  o.innerHTML=h;
+  o.querySelectorAll('[data-k]').forEach(x=>x.addEventListener('mousedown',e=>{e.preventDefault();if(b.satirici)d.komut(x.dataset.k);else{$('#edk').focus();document.execCommand(x.dataset.k)}}));
+  if(!b.satirici&&b.tur==='metin'){$('#edk').innerHTML=b.h;$('#uyg').onclick=()=>{d.metinAyarla(b.id,$('#edk').innerHTML);tst('Uygulandı. Kaydetmeyi unutmayın.')};$('#edk').addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))})}
+  const hr=$('#hrf');if(hr)hr.addEventListener('change',()=>d.ayarla(b.lid||b.id,'href',hr.value.trim()));
+  const al=$('#alt');if(al)al.addEventListener('change',()=>d.ayarla(b.id,'alt',al.value));
+  o.querySelectorAll('[data-deg]').forEach(x=>x.addEventListener('click',async()=>{const u=await yukleDosya('image/*');if(u){d.ayarla(x.dataset.deg,'src',u);d.yenidenSec()}}));
+  o.querySelectorAll('[data-med]').forEach(x=>x.addEventListener('click',async()=>{const k=x.dataset.med;const u=await yukleDosya(k==='poster'?'image/*':b.etiket==='VIDEO'?'video/mp4,video/webm':'audio/mpeg,audio/mp4,audio/*');if(u){d.ayarla(b.id,k,u);d.yenidenSec()}}));
+  $('#vaz').onclick=()=>d.birak();
+  const es=$('#esk');if(es)es.onclick=()=>{d.geriAl(b.id);}
+}
+
+/* listeler */
+function listeleriCiz(){
+  const sema=LISTELER[sayfa]||{},kaynak=D().listeler(),box=$('#ls');
+  const adlar=Object.keys(sema).filter(a=>kaynak[a]);
+  if(!adlar.length){box.innerHTML='<p class="ip">Bu sayfada düzenlenebilir liste yok. Yazıları ve görselleri “Düzenle” sekmesinden doğrudan sayfa üzerinde değiştirebilirsiniz.</p>';return}
+  box.innerHTML=adlar.map(a=>`<details class="lb" data-ad="${a}"><summary>${esc(sema[a].ad)} <small>${kaynak[a].length} öğe</small></summary><div class="lg2"></div></details>`).join('');
+  adlar.forEach(a=>listeCiz(a,sema[a],structuredClone(kaynak[a])));
+}
+function listeCiz(ad,s,veri){
+  const kap=$(`#ls details[data-ad="${ad}"] .lg2`);
+  const isaretle=()=>{listeDeg[ad]=veri;kap.parentElement.querySelector('small').textContent=veri.length+' öğe · değişti';sayacGuncelle()};
+  const ciz=()=>{
+    const sira=veri.map((_,i)=>i);if(s.ters)sira.reverse();
+    kap.innerHTML=sira.map(i=>{const it=s.tek?[veri[i]]:veri[i];return `<div class="oge" data-i="${i}"><div class="bas"><span>${i+1}. öğe</span>${s.sabit?'':`<button data-y="-1" title="Yukarı taşı">↑</button><button data-y="1" title="Aşağı taşı">↓</button><button class="sil" data-sil title="Sil">✕</button>`}</div>${s.alan.map((lab,k)=>{
+      if((s.gizli||[]).includes(k))return '';const v=it[k];
+      if(s.medya&&s.medya[k]){const yol=s.yol&&s.yol[k]?s.yol[k](v):v;return `<div><label class="f">${esc(lab)}</label>${s.medya[k]==='image'?`<img src="${esc(yol)}" alt="">`:`<audio controls preload="none" src="${esc(yol)}"></audio>`}<div class="satir" style="margin-top:8px"><button class="btn s" data-med="${k}">Değiştir</button></div></div>`}
+      if(Array.isArray(v))return `<div><label class="f">${esc(lab)}</label><textarea class="in" data-k="${k}" data-arr>${esc(v.join('\n'))}</textarea></div>`;
+      if(typeof v==='number')return `<div><label class="f">${esc(lab)}</label><input class="in" type="number" data-k="${k}" data-num value="${v}"></div>`;
+      const uzun=String(v??'').length>60;return `<div><label class="f">${esc(lab)}</label>${uzun?`<textarea class="in" data-k="${k}">${esc(v)}</textarea>`:`<input class="in" data-k="${k}" value="${esc(v)}">`}</div>`}).join('')}</div>`}).join('')+(s.sabit?'':`<button class="btn s" data-ekle>+ Yeni öğe ekle</button>`);
+    kap.querySelectorAll('.oge').forEach(og=>{const i=+og.dataset.i;
+      og.querySelectorAll('[data-k]').forEach(inp=>inp.addEventListener('input',()=>{const k=+inp.dataset.k;let v=inp.value;if(inp.hasAttribute('data-arr'))v=v.split('\n').map(x=>x.trim()).filter(Boolean);else if(inp.hasAttribute('data-num'))v=Number(v)||0;if(s.tek)veri[i]=v;else veri[i][k]=v;isaretle()}));
+      og.querySelectorAll('[data-med]').forEach(b=>b.addEventListener('click',async()=>{const k=+b.dataset.med;const u=await yukleDosya(s.medya[k]==='image'?'image/*':'audio/mpeg,audio/*');if(u){veri[i][k]=u;isaretle();ciz()}}));
+      const y=og.querySelectorAll('[data-y]');y.forEach(b=>b.addEventListener('click',()=>{const j=i+ +b.dataset.y*(s.ters?-1:1);if(j<0||j>=veri.length)return;[veri[i],veri[j]]=[veri[j],veri[i]];isaretle();ciz()}));
+      const sl=og.querySelector('[data-sil]');if(sl)sl.addEventListener('click',()=>{if(veri.length<=1){tst('Listede en az bir öğe kalmalı.','err');return}if(!confirm((i+1)+'. öğe silinsin mi?'))return;veri.splice(i,1);isaretle();ciz()});
+    });
+    const ek=kap.querySelector('[data-ekle]');if(ek)ek.addEventListener('click',()=>{const ornek=veri[veri.length-1];const yeni=s.tek?'':Array.isArray(ornek)?ornek.map(v=>Array.isArray(v)?[]:typeof v==='number'?v:''):'';if(s.ters)veri.push(yeni);else veri.push(yeni);isaretle();ciz();tst(s.medya?'Yeni öğe eklendi. Görselini/dosyasını seçmeyi unutmayın.':'Yeni öğe eklendi.')});
+  };
+  ciz();
+}
+})();
+</script>
+</body>
+</html>

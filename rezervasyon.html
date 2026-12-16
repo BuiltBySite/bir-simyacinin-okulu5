@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr" data-page="booking">
+<head>
+<meta charset="utf-8">
+<script src="site-shell.js"></script>
+<script src="seo.js" defer></script>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Saniye Talaslı">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seans Rezervasyonu · Bir Simyacının Okulu · Eskişehir</title>
+<meta name="claude:search" content="Bir Simyacının Okulu seans rezervasyon sayfası. Ziyaretçi seans türünü ve biçimini seçer, tercih ettiği tarih ve saati işaretler, iletişim bilgilerini ve doğum tarihini yazarak rezervasyon talebi gönderir. Koyu bordo ve altın tonlarında, adım adım ilerleyen bir randevu formudur.">
+<meta name="description" content="Bireysel dönüşüm, nefes ve ses, Zihin Kodlama, somatik dans, numeroloji, astroloji ve enstrüman eğitimleri için Eskişehir’de ya da online seans rezervasyonu yapın.">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0a0706">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bir Simyacının Okulu"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Seans Rezervasyonu · Bir Simyacının Okulu · Eskişehir"><meta property="og:description" content="Bireysel dönüşüm, nefes ve ses, Zihin Kodlama, somatik dans, numeroloji, astroloji ve enstrüman eğitimleri için Eskişehir’de ya da online seans rezervasyonu yapın.">
+<meta property="og:image" content="og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="og-image.jpg">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="ortak.css">
+<style>
+/* VOICE: sakin, davetkâr, güven veren; kişisel bir başvuru.
+   IDEA: simyacının defteri — her adım bir sayfa çevirir.
+   PICTURE: solda kurucunun mum ışığındaki portresi; telefonda üstte ince bir şerit.
+   COLOUR and TYPE: gece siyahı, bordo, altın; Cormorant Garamond başlık, Manrope metin.
+   LAYOUT: masaüstünde portre + form iki sütun; telefonda tek sütun, büyük dokunma alanları. */
+:root{color-scheme:dark;--bg:#0a0706;--bg2:#130c0b;--gold:#d2b06a;--gold2:#f3dfae;--ink:#f1e9dc;--mute:#a99a86;--line:rgba(210,176,106,.24);--err:#f0907a;--ease:cubic-bezier(.65,0,.15,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:100svh}
+.side{position:sticky;top:0;height:100svh;overflow:hidden}
+.side img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.08);animation:zoom 2.4s var(--ease) forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.side::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,7,6,.95) 0%,rgba(10,7,6,.2) 45%,rgba(10,7,6,.35) 100%),linear-gradient(90deg,transparent 70%,var(--bg))}
+.side .tx{position:absolute;left:clamp(28px,4vw,56px);right:clamp(28px,4vw,56px);bottom:clamp(36px,6vh,64px);z-index:1}
+.side .q{font:italic 300 clamp(26px,2.4vw,36px)/1.2 "Cormorant Garamond",serif;color:var(--gold2);margin:0 0 18px}
+.side .who{font-size:14px;color:var(--mute)}.side .who b{color:var(--ink);font-weight:500}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px clamp(22px,5vw,72px)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold2);text-decoration:none;font:400 12.5px/1.3 Cinzel,serif;letter-spacing:.2em}.brand img{width:42px;height:42px}
+.back{color:var(--mute);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}.back:hover{color:var(--ink)}
+main{padding:clamp(10px,3vh,40px) clamp(22px,5vw,72px) 60px;max-width:760px}
+.eye{display:inline-flex;align-items:center;gap:12px;font-size:13.5px;font-weight:500;color:var(--gold);margin:0 0 16px}.eye::before{content:"";width:30px;height:1px;background:currentColor}
+h1{font-size:clamp(46px,5.6vw,78px);font-weight:300}h1 i{color:var(--gold2)}
+.intro{font:italic 300 clamp(21px,1.9vw,26px)/1.35 "Cormorant Garamond",serif;color:var(--ink);margin:16px 0 10px}
+.sub{color:var(--mute);margin:0 0 34px;max-width:54ch}
+@media(max-width:900px){.pg{grid-template-columns:1fr}.side{position:relative;height:300px}.side img.ph{object-position:50% 20%}.side::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(10,7,6,.3) 60%,rgba(10,7,6,.55) 100%)}.side .tx{display:none}.top{position:absolute;top:0;left:0;right:0;z-index:2}.brand span{display:none}main{margin-top:-60px;position:relative}}
+</style>
+<div class="pg">
+<aside class="side" aria-hidden="true"><img class="ph" src="portre.jpg" alt="" data-e="g1"><div class="tx"><p class="q" data-e="t2">“Her şey seansta başlar ve orada biter.”</p><div class="who" data-e="t3"><b>Saniye Talaslı</b> · Zihin Mimarı · Dönüşüm Tasarımcısı</div></div></aside>
+<div>
+<div class="top"><a class="brand" href="index.html" data-e="l4"><img src="logo.webp" alt="Bir Simyacının Okulu" data-e="g5"><span data-e="t6">BİR SİMYACININ OKULU</span></a><a class="back" href="index.html#seanslar" data-e="t7">← Seanslar</a></div>
+<main>
+  <p class="eye" data-e="t8">Bir Simyacının Okulu</p>
+  <h1 data-e="t9">Seans <i>Rezervasyonu</i></h1>
+  <p class="intro" data-e="t10">Dönüşüm bir seansla başlar.</p>
+  <p class="sub" data-e="t11">Seansını ve sana uygun zamanı seç. Ekibimiz uygunluğu teyit ederek seninle iletişime geçsin ve rezervasyonunu kesinleştirsin.</p>
+  <p class="kvn kvn-first" data-e="t12">Kişisel verileriniz, rezervasyon talebinizin değerlendirilmesi, seans organizasyonunun yapılması ve sizinle iletişime geçilmesi amacıyla işlenmektedir. Kişisel verilerinizin işlenmesine ilişkin detaylı bilgiye <a href="kvkk.html">KVKK Aydınlatma Metni</a> üzerinden ulaşabilirsiniz.</p>
+<style>
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+.bar{flex:1;height:2px;background:rgba(241,233,220,.12);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;width:25%;background:linear-gradient(90deg,#a57c3a,#f3dfae);transition:width .8s var(--ease)}
+.prog span{font-size:13px;color:var(--mute);white-space:nowrap}
+.stp{display:none}.stp.on{display:block;animation:in .7s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+fieldset{border:0;margin:0;padding:0}
+legend,.lb{display:block;padding:0;font:400 clamp(25px,2.4vw,32px)/1.2 "Cormorant Garamond",serif;color:var(--ink);margin-bottom:6px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 20px}
+.req{color:var(--gold)}
+.fld{margin-bottom:22px}.fld label{display:block;font-size:14.5px;font-weight:500;margin-bottom:4px}.fld small{display:block;font-size:13.5px;color:var(--mute);margin-bottom:10px}
+.fld input{width:100%;height:56px;border-radius:12px;border:0;background:rgba(241,233,220,.04);box-shadow:inset 0 0 0 1px rgba(241,233,220,.2);color:var(--ink);padding:0 18px;font:400 16px Manrope,sans-serif;transition:box-shadow .3s,background .3s}
+.fld input:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--gold);background:rgba(210,176,106,.06)}
+.fld input[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px var(--err)}
+.er{display:none;color:var(--err);font-size:13.5px;margin-top:8px}.er.on{display:block}
+.opts{display:grid;gap:10px}
+.op{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border-radius:14px;background:rgba(241,233,220,.03);box-shadow:inset 0 0 0 1px rgba(241,233,220,.14);cursor:pointer;transition:background .35s,box-shadow .35s,transform .35s var(--ease)}
+@media(hover:hover){.op:hover{background:rgba(210,176,106,.06);transform:translateX(4px)}}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op .mk{width:24px;height:24px;margin-top:1px;border-radius:7px;box-shadow:inset 0 0 0 1.5px rgba(241,233,220,.35);display:grid;place-items:center;transition:background .3s,box-shadow .3s}
+.op .mk svg{width:14px;height:14px;color:#170e07;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s var(--ease)}
+.op.rd .mk{border-radius:50%}
+.op b{display:block;font-weight:500;font-size:15.5px;color:var(--ink)}.op span.d{display:block;font-size:14px;color:var(--mute);line-height:1.5;margin-top:2px}
+.op:has(input:checked){background:linear-gradient(135deg,rgba(210,176,106,.16),rgba(61,15,19,.35));box-shadow:inset 0 0 0 1.5px var(--gold)}
+.op:has(input:checked) .mk{background:linear-gradient(135deg,#f3dfae,#d2b06a);box-shadow:none}.op:has(input:checked) .mk svg{opacity:1;transform:none}
+.op:has(input:focus-visible){outline:2px solid var(--gold2);outline-offset:3px}
+.cnt{font-size:13.5px;color:var(--gold);margin:14px 0 0;min-height:1.4em}
+.kv{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;margin:26px 0 0;font-size:14px;color:var(--mute);cursor:pointer}
+.kv input{width:22px;height:22px;margin:1px 0 0;accent-color:#d2b06a}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:34px}
+.b{display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 8px 0 28px;border-radius:99px;border:0;font:500 15.5px Manrope,sans-serif;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease),opacity .3s}
+.b .ar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#170e07;color:var(--gold2);transition:transform .6s var(--ease)}.b .ar svg{width:15px;height:15px}
+.b.p{background:linear-gradient(135deg,#f3dfae,#d2b06a 45%,#a57c3a);color:#170e07;box-shadow:0 10px 40px -12px rgba(210,176,106,.6)}
+.b.p::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform 1s var(--ease)}.b.p:hover::after{transform:translateX(120%)}.b.p:hover .ar{transform:translateX(3px)}
+.b.p[disabled]{opacity:.6;cursor:wait}
+.b.g{background:none;color:var(--mute);padding:0 18px;min-width:44px}.b.g:hover{color:var(--ink)}
+.msg{display:none;margin-top:20px;padding:16px 18px;border-radius:12px;background:rgba(240,144,122,.08);box-shadow:inset 0 0 0 1px rgba(240,144,122,.4);color:var(--ink);font-size:14.5px}.msg.on{display:block}
+.done{display:none;text-align:left;animation:in .9s var(--ease)}.done.on{display:block}
+.done .seal{width:92px;height:92px;border-radius:50%;margin-bottom:26px;box-shadow:0 0 60px rgba(210,176,106,.35);animation:sp 1.6s var(--ease)}
+@keyframes sp{from{transform:rotate(-120deg) scale(.6);opacity:0}}
+.done h2{font-size:clamp(36px,4vw,52px)}.done h2 i{color:var(--gold2)}
+.done p{color:var(--mute);max-width:52ch}
+.done a{color:var(--gold2)}
+@media(max-width:520px){.nav .b.p{flex:1;justify-content:space-between}}
+</style>
+<style>
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.slots .op{grid-template-columns:1fr;text-align:center;padding:14px 10px}.slots .op .mk{display:none}.slots .op b{font-size:15px}
+.fmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.fld input[type=date],.fld input[type=time]{color-scheme:dark}
+.fld textarea{width:100%;min-height:110px;border-radius:12px;border:0;background:rgba(241,233,220,.04);box-shadow:inset 0 0 0 1px rgba(241,233,220,.2);color:var(--ink);padding:14px 18px;font:400 16px/1.5 Manrope,sans-serif;resize:vertical}
+.fld textarea:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.sm{font-size:13px;color:var(--mute);margin-top:12px}
+.sum{margin-top:24px;padding:18px 20px;border-radius:12px;background:rgba(210,176,106,.07);box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;color:var(--ink)}.sum b{color:var(--gold2);font-weight:500}
+.sec{font:400 22px "Cormorant Garamond",serif;color:var(--gold2);margin:30px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ck" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="arr" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol></svg>
+<form id="f" novalidate>
+  <div class="prog" aria-hidden="true"><div class="bar"><i id="pb"></i></div><span id="pt" data-e="t13">Adım 1 / 3</span></div>
+
+  <section class="stp on">
+    <fieldset><legend data-e="t14">Hangi seans için rezervasyon yapmak istiyorsun? <span class="req">*</span></legend><p class="hint" data-e="t15">Bir seans seç.</p><div class="opts" id="o1"></div><div class="er" id="o1-e" data-e="t16">Lütfen bir seans seç.</div></fieldset>
+    <p class="sec" data-e="t17">Seans biçimi</p>
+    <div class="fmt" id="o2"></div>
+  </section>
+
+  <section class="stp">
+    <p class="lb" data-e="t18">Ne zaman uygunsun?</p><p class="hint" data-e="t19">Tercih ettiğin günü ve saati seç; kesin saat ekibimizin teyidiyle belirlenir.</p>
+    <div class="fld"><label for="gun" data-e="t20">Tercih ettiğin tarih <span class="req">*</span></label><input id="gun" name="tarih" type="date" required><div class="er" id="gun-e" data-e="t21">Lütfen bugünden sonraki bir tarih seç.</div></div>
+    <fieldset class="fld"><legend style="font:500 14.5px Manrope,sans-serif;margin-bottom:10px" data-e="t22">Tercih ettiğin saat <span class="req">*</span></legend><div class="slots" id="o3"></div><div class="er" id="o3-e" data-e="t23">Lütfen bir saat seç.</div></fieldset>
+    <div class="fld"><label for="alt" data-e="t24">Alternatif tarih</label><small data-e="t25">İlk tercihin dolu olursa değerlendirebileceğimiz ikinci bir gün.</small><input id="alt" name="alternatif" type="date"></div>
+  </section>
+
+  <section class="stp">
+    <p class="lb" data-e="t26">Seni tanıyalım</p><p class="hint" data-e="t27">Doğum bilgilerin, seansını sana özel hazırlayabilmemiz için gereklidir.</p>
+    <div class="fld"><label for="ad" data-e="t28">Adın Soyadın <span class="req">*</span></label><input id="ad" autocomplete="name" required><div class="er" id="ad-e" data-e="t29">Lütfen adını ve soyadını yaz.</div></div>
+    <div class="row2">
+      <div class="fld"><label for="tel" data-e="t30">Telefon numaran <span class="req">*</span></label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required><div class="er" id="tel-e" data-e="t31">Lütfen geçerli bir telefon numarası yaz.</div></div>
+      <div class="fld"><label for="mail" data-e="t32">Mail adresin <span class="req">*</span></label><input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="ornek@mail.com" required><div class="er" id="mail-e" data-e="t33">Lütfen geçerli bir mail adresi yaz.</div></div>
+    </div>
+    <p class="sec" data-e="t34">Doğum bilgilerin</p>
+    <div class="fld"><label for="dt" data-e="t35">Doğum tarihin <span class="req">*</span></label><input id="dt" type="date" required><div class="er" id="dt-e" data-e="t36">Lütfen doğum tarihini yaz.</div></div>
+    <div class="row2">
+      <div class="fld"><label for="ds" data-e="t37">Doğum saatin</label><small data-e="t38">Biliyorsan; astrolojik analiz için gerekir.</small><input id="ds" type="time"></div>
+      <div class="fld"><label for="dy" data-e="t39">Doğum yerin</label><small data-e="t40">Şehir ve ülke</small><input id="dy" autocomplete="off" placeholder="İstanbul, Türkiye"></div>
+    </div>
+    <div class="fld"><label for="not" data-e="t41">Eklemek istediğin bir not</label><textarea id="not" placeholder="Seanstan beklentin, bilmemizi istediğin bir durum…" aria-describedby="not-s"></textarea><span class="sens" id="not-s" data-e="t42">Lütfen bu alanda sağlık bilgilerinizi, hastalık geçmişinizi veya başvurunuz için gerekli olmayan diğer hassas kişisel verilerinizi paylaşmayınız.</span></div>
+    <div class="sum" id="sum"></div>
+  </section>
+
+  <p class="kvn" data-e="t43">Kişisel verileriniz, rezervasyon talebinizin değerlendirilmesi, seans organizasyonunun yapılması ve sizinle iletişime geçilmesi amacıyla işlenmektedir. Kişisel verilerinizin işlenmesine ilişkin detaylı bilgiye <a href="kvkk.html">KVKK Aydınlatma Metni</a> üzerinden ulaşabilirsiniz.</p>
+
+  <div class="nav"><button type="button" class="b g" id="bk" hidden data-e="t44">← Geri</button><span></span><button type="submit" class="b p" id="nx"><span id="nxt" data-e="t45">Devam et</span><span class="ar"><svg><use href="#arr"/></svg></span></button></div>
+  <div class="msg" id="msg" role="alert"></div>
+  <p class="sm" data-e="t46">Bu bir rezervasyon talebidir. Rezervasyonun, ekibimiz seninle iletişime geçip teyit ettiğinde kesinleşir.</p>
+</form>
+
+<div class="done" id="done" role="status">
+  <img class="seal" src="logo.webp" alt="" data-e="g47">
+  <h2 data-e="t48">Teşekkürler, <i id="dn">talebin alındı.</i></h2>
+  <p id="dsum" data-e="t49">Rezervasyon talebin bize ulaştı. Ekibimiz en kısa sürede seninle iletişime geçerek tarih ve saati teyit edecek.</p>
+  <p><a href="index.html" data-e="t50">Ana sayfaya dön →</a></p>
+</div>
+</main>
+<footer class="sf"><div class="wrap"><a class="brand" href="index.html" data-e="l51"><img src="logo.webp" alt="" data-e="g52"><span><b data-e="t53">BİR SİMYACININ OKULU</b><small data-e="t54">Kurucu Saniye Talaslı</small></span></a><span data-e="t55">Bu çalışmalar tıbbi ya da psikolojik tedavinin yerine geçmez.</span><span class="ct" data-e="t56">Eskişehir · <a href="https://wa.me/905303683949" target="_blank" rel="noopener">0 530 368 39 49</a> · <a href="https://www.instagram.com/s.talasli/" target="_blank" rel="noopener">@s.talasli</a></span><div class="flegal"><div class="fln" role="navigation" aria-label="Yasal bilgilendirme"><b data-e="t57">Yasal Bilgilendirme</b><a href="kvkk.html" data-e="t58">KVKK Aydınlatma Metni</a><a href="gizlilik-politikasi.html" data-e="t59">Gizlilik Politikası</a></div><span data-e="t60">© <span class="yr">2026</span> Bir Simyacının Okulu. Tüm hakları saklıdır.</span></div></div></footer>
+<script>for(const e of document.querySelectorAll('.yr'))e.textContent=new Date().getFullYear()</script>
+</div>
+</div>
+
+<script src="form-config.js"></script>
+<script>
+{
+const CFG=window.BSO_FORM||{endpoint:'https://api.web3forms.com/submit',key:''};
+const SS=/*v:SS*/[["bireysel","Bireysel dönüşüm seansı","SİMYA metodu ile birebir dönüşüm çalışması"],["nefes","Nefes ve ses seansı","Bilinçli nefes, handpan ve ses titreşimleri"],["zihin-kodlama","Zihin Kodlama seansı","Bilinçaltı ile diyalog ve yeniden yapılanma"],["dans","Somatik boşaltım dansı","Ritim, frekans ve serbest hareket"],["handpan","Handpan ve ses frekansları atölyesi","Enstrüman eğitimi · atölye"],["saman-davulu","Şaman davulu","Enstrüman eğitimi · ses frekansları"],["ritim","Ritim sanatları: handpan","Enstrüman eğitimi · handpan dersi"],["meditasyon","Meditasyon çemberi","Küçük grupla rehberli buluşma"],["harita","Bilinç haritası","Düşünce, duygu ve davranış örüntülerinin haritası"],["numeroloji","Numerolojik analiz","Yaşam yolu, isim ve döngü okuması"],["astroloji","Astrolojik analiz","Doğum haritası ve dönem okuması"]]/*/v*/;
+const FM=["Yüz yüze","Online"];
+const SL=["10:00","11:30","13:00","14:30","16:00","17:30"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opt=(name,val,desc,id)=>`<label class="op rd"><input type="radio" name="${name}" value="${esc(val)}" id="${id}"><span class="mk"><svg><use href="#ck"/></svg></span><span><b>${esc(val)}</b>${desc?`<span class="d">${esc(desc)}</span>`:''}</span></label>`;
+const $=s=>document.querySelector(s);
+$('#o1').innerHTML=SS.map(x=>opt('seans',x[1],x[2],'s-'+x[0])).join('');
+$('#o2').innerHTML=FM.map((x,i)=>opt('bicim',x,'','b'+i)).join('');
+$('#o3').innerHTML=SL.map((x,i)=>opt('saat',x,'','h'+i)).join('');
+$('#b0').checked=true;
+const pre=location.hash.slice(1);if(pre&&$('#s-'+pre))$('#s-'+pre).checked=true;
+const pad=n=>String(n).padStart(2,'0'),ld=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const tm=new Date();tm.setDate(tm.getDate()+1);$('#gun').min=ld(tm);$('#alt').min=ld(tm);$('#dt').max=ld(new Date());
+const trd=v=>v?new Date(v+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'}):'';
+const f=$('#f'),steps=[...document.querySelectorAll('.stp')],bk=$('#bk'),nxt=$('#nxt'),nx=$('#nx'),msg=$('#msg');let s=0;
+const val=n=>(f.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
+const err=(id,on)=>{$('#'+id+'-e').classList.toggle('on',on);const el=$('#'+id);if(el&&el.tagName==='INPUT')el.setAttribute('aria-invalid',on)};
+['o1','o3'].forEach(id=>$('#'+id).addEventListener('change',()=>err(id,false)));
+['gun','ad','tel','mail','dt'].forEach(id=>$('#'+id).addEventListener('input',()=>err(id,false)));
+function valid(i){
+ if(i===0){const ok=!!val('seans');err('o1',!ok);return ok}
+ if(i===1){const g=$('#gun').value,ok=!!g&&g>=$('#gun').min,h=!!val('saat');err('gun',!ok);err('o3',!h);if(!ok)$('#gun').focus();return ok&&h}
+ const ad=$('#ad').value.trim(),tel=$('#tel').value.replace(/\D/g,''),m=$('#mail').value.trim(),dt=$('#dt').value;
+ const a=ad.length>=3&&/\s/.test(ad),t=tel.length>=10&&tel.length<=15,e=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m),d=!!dt&&dt<=$('#dt').max;
+ err('ad',!a);err('tel',!t);err('mail',!e);err('dt',!d);
+ const fi=[!a&&'#ad',!t&&'#tel',!e&&'#mail',!d&&'#dt'].find(Boolean);if(fi)$(fi).focus();return a&&t&&e&&d}
+const summary=()=>`<b>${esc(val('seans'))}</b> · ${esc(val('bicim'))}<br>${esc(trd($('#gun').value))} · saat ${esc(val('saat'))}`;
+function show(i){s=i;steps.forEach((x,j)=>x.classList.toggle('on',j===i));$('#pb').style.width=((i+1)/steps.length*100)+'%';$('#pt').textContent=`Adım ${i+1} / ${steps.length}`;bk.hidden=i===0;nxt.textContent=i===steps.length-1?'Talebi gönder':'Devam et';msg.classList.remove('on');
+ if(i===2)$('#sum').innerHTML='Seçimin: '+summary();
+ const top=f.getBoundingClientRect().top+scrollY-90;if(scrollY>top)scrollTo({top,behavior:'smooth'})}
+$('#pb').style.width=(100/steps.length)+'%';
+bk.addEventListener('click',()=>show(s-1));
+f.addEventListener('submit',async e=>{e.preventDefault();if(!valid(s))return;if(s<steps.length-1)return show(s+1);
+ const ad=$('#ad').value.trim();
+ const data={subject:'Yeni seans rezervasyon talebi — '+ad,from_name:'Bir Simyacının Okulu — Rezervasyon Formu',
+  'Seans':val('seans'),'Biçim':val('bicim'),'Tercih edilen tarih':trd($('#gun').value),'Tercih edilen saat':val('saat'),'Alternatif tarih':trd($('#alt').value)||'Belirtilmedi',
+  'Ad Soyad':ad,'Telefon':$('#tel').value.trim(),'E-posta':$('#mail').value.trim(),
+  'Doğum tarihi':trd($('#dt').value),'Doğum saati':$('#ds').value||'Belirtilmedi','Doğum yeri':$('#dy').value.trim()||'Belirtilmedi',
+  'Not':$('#not').value.trim()||'—'};
+ if(!CFG.key){msg.innerHTML='Form henüz e-postaya bağlanmadığı için gönderilemedi. Bize WhatsApp’tan yazabilirsin: <a href="https://wa.me/905303683949" target="_blank" rel="noopener" style="color:#f3dfae">0 530 368 39 49</a>';msg.classList.add('on');return}
+ nx.disabled=true;nxt.textContent='Gönderiliyor…';
+ try{const r=await fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:CFG.key,...data})});const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success===false)throw 0;
+  f.hidden=true;$('#dn').textContent=ad.split(/\s+/)[0]+'.';$('#dsum').innerHTML='Rezervasyon talebin bize ulaştı: '+summary()+'<br>Ekibimiz en kısa sürede seninle iletişime geçerek tarih ve saati teyit edecek.';$('#done').classList.add('on');scrollTo({top:0,behavior:'smooth'})}
+ catch(_){msg.textContent='Talebin gönderilemedi. İnternet bağlantını kontrol edip tekrar dener misin?';msg.classList.add('on');nx.disabled=false;nxt.textContent='Talebi gönder'}});
+}
+</script>
+</body>
+</html>
