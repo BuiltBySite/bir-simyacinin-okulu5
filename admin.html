@@ -26,7 +26,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 label.f{display:block;font-size:12.5px;color:var(--mute);margin:0 0 6px;letter-spacing:.02em}
 .in{width:100%;background:#0d0908;border:1px solid var(--line);border-radius:10px;padding:11px 13px;outline:none;transition:border-color .2s}
 .in:focus{border-color:var(--gold)}
-textarea.in{min-height:84px;resize:vertical;line-height:1.5}
+textarea.in{min-height:84px;field-sizing:content;max-height:420px;resize:vertical;line-height:1.5}
 .msg{font-size:13px;min-height:20px}.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
 
 /* giriş */
@@ -235,7 +235,7 @@ const LISTELER={
   G:{ad:'İmza günü fotoğrafları',kap:'#gal',alan:['Fotoğraf','Fotoğraf açıklaması'],medya:{0:'image'},yol:{0:onek('imza/')}}
  },
  'yorumlar.html':{
-  Y:{ad:'Müşteri yorumları',kap:'#wall',alan:['Yorum görseli','Konu (filtre adı)','Öne çıkan alıntı (isteğe bağlı)'],medya:{0:'image'},yol:{0:onek('yorumlar/')},ters:1}
+  Y:{ad:'Müşteri yorumları',kap:'#wall',alan:['Yorum metni (paragraflar arasında boş satır bırakın)','Konu (filtre adı)','Öne çıkan alıntı (isteğe bağlı, sayfa başında döner)','Üst not (isteğe bağlı)'],ters:1,uzun:[0]}
  },
  'rezervasyon.html':{
   SS:{ad:'Seans türleri',kap:'#o1',alan:['Kısa kod (boşluksuz)','Seans adı','Açıklama']}
@@ -397,7 +397,7 @@ function listeCiz(ad,s,veri){
       if(s.medya&&s.medya[k]){const yol=s.yol&&s.yol[k]?s.yol[k](v):v;return `<div><label class="f">${esc(lab)}</label>${s.medya[k]==='image'?`<img src="${esc(yol)}" alt="">`:`<audio controls preload="none" src="${esc(yol)}"></audio>`}<div class="satir" style="margin-top:8px"><button class="btn s" data-med="${k}">Değiştir</button></div></div>`}
       if(Array.isArray(v))return `<div><label class="f">${esc(lab)}</label><textarea class="in" data-k="${k}" data-arr>${esc(v.join('\n'))}</textarea></div>`;
       if(typeof v==='number')return `<div><label class="f">${esc(lab)}</label><input class="in" type="number" data-k="${k}" data-num value="${v}"></div>`;
-      const uzun=String(v??'').length>60;return `<div><label class="f">${esc(lab)}</label>${uzun?`<textarea class="in" data-k="${k}">${esc(v)}</textarea>`:`<input class="in" data-k="${k}" value="${esc(v)}">`}</div>`}).join('')}</div>`}).join('')+(s.sabit?'':`<button class="btn s" data-ekle>+ Yeni öğe ekle</button>`);
+      const uzun=String(v??'').length>60||(s.uzun||[]).includes(k);return `<div><label class="f">${esc(lab)}</label>${uzun?`<textarea class="in" data-k="${k}">${esc(v)}</textarea>`:`<input class="in" data-k="${k}" value="${esc(v)}">`}</div>`}).join('')}</div>`}).join('')+(s.sabit?'':`<button class="btn s" data-ekle>+ Yeni öğe ekle</button>`);
     kap.querySelectorAll('.oge').forEach(og=>{const i=+og.dataset.i;
       og.querySelectorAll('[data-k]').forEach(inp=>inp.addEventListener('input',()=>{const k=+inp.dataset.k;let v=inp.value;if(inp.hasAttribute('data-arr'))v=v.split('\n').map(x=>x.trim()).filter(Boolean);else if(inp.hasAttribute('data-num'))v=Number(v)||0;if(s.tek)veri[i]=v;else veri[i][k]=v;isaretle()}));
       og.querySelectorAll('[data-med]').forEach(b=>b.addEventListener('click',async()=>{const k=+b.dataset.med;const u=await yukleDosya(s.medya[k]==='image'?'image/*':'audio/mpeg,audio/*');if(u){veri[i][k]=u;isaretle();ciz()}}));

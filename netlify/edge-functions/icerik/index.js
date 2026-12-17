@@ -19,5 +19,5 @@ export default async (req, context) => {
 
 export const config = {
   path: '/*',
-  excludedPath: ['/api/*', '/medya/*', '/fonts/*', '/vendor/*', '/media/*', '/yorumlar/*', '/kitaplar/*', '/imza/*', '/enstruman/*', '/*.js', '/*.css', '/*.jpg', '/*.png', '/*.webp', '/*.ico', '/*.txt', '/*.webmanifest', '/admin.html']
+  excludedPath: ['/api/*', '/medya/*', '/fonts/*', '/vendor/*', '/media/*', '/kitaplar/*', '/imza/*', '/enstruman/*', '/*.js', '/*.css', '/*.jpg', '/*.png', '/*.webp', '/*.ico', '/*.txt', '/*.webmanifest', '/admin.html']
 };
